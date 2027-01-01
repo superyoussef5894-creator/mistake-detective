@@ -12,4 +12,4 @@ python mistake_detective.py
 
 Functions, loops, lists, dictionaries, try/except, files and JSON
 
-Built with an AI assistant.
+I made it myself

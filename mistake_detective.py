@@ -1,12 +1,10 @@
-# Mistake Detective: برنامج بيعرف إنت غلطت ليه، مش بس صح ولا غلط
 import json
 import math
 import random
 
 HISTORY_FILE = "mistakes.txt"
-QUESTIONS_FILE = "my_questions.json"  # الأسئلة اللي إنت بتضيفها
+QUESTIONS_FILE = "my_questions.json"
 
-# أخطاء مشهورة البرنامج يخمنها من النسبة بين إجابتك والإجابة الصح
 PATTERNS = [
     (1000, "units", "Maybe check prefixes like milli or kilo."),
     (100, "units", "Maybe check cm and m."),
@@ -16,7 +14,6 @@ PATTERNS = [
     (2, "formula", "Maybe you missed a 2 or a 0.5 in the law."),
 ]
 
-# نصيحة لكل نوع غلطة (dictionary)
 ADVICE = {
     "units": "Write the unit next to every number before you calculate.",
     "formula": "Write the law first, then replace the symbols.",
@@ -26,8 +23,6 @@ ADVICE = {
     "other": "Solve again slowly, one step per line.",
 }
 
-# كل سؤال dictionary، والأسئلة كلها في list
-# mistakes = الإجابة الغلط المشهورة : (نوعها، تلميح)
 QUESTIONS = [
     {
         "text": "A car moves at 72 km/h for 10 s. Distance in m?",
@@ -82,12 +77,11 @@ QUESTIONS = [
 
 
 def is_close(a, b):
-    # الأرقام العشرية مش دايمًا بتتساوى بالظبط
-    return math.isclose(a, b, rel_tol=0.005)  # سماحية 0.5%
+
+    return math.isclose(a, b, rel_tol=0.005)  
 
 
 def get_number():
-    # بيفضل يسأل لحد ما المستخدم يكتب رقم أو q
     while True:
         text = input("Your answer (or q to quit): ").strip().lower()
         if text == "q":
@@ -117,15 +111,13 @@ def guess_mistake(correct, answer):
 
 
 def save_mistake(kind):
-    # "a" معناها زود على الملف من غير ما تمسح القديم
     with open(HISTORY_FILE, "a") as file:
         file.write(kind + "\n")
 
 
 def ask(question):
-    # بيرجع False لو المستخدم عايز يخرج
     print("\n" + question["text"])
-    for attempt in range(2):  # محاولتين لكل سؤال
+    for attempt in range(2):  
         answer = get_number()
         if answer is None:
             return False
@@ -140,7 +132,6 @@ def ask(question):
 
 
 def show_report():
-    # بيعد كل نوع غلطة حصل كام مرة
     counts = {}
     try:
         with open(HISTORY_FILE) as file:

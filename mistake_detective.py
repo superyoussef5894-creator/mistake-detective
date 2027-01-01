@@ -1,10 +1,9 @@
-
 import json
 import math
 import random
 
 HISTORY_FILE = "mistakes.txt"
-QUESTIONS_FILE = "my_questions.json"  
+QUESTIONS_FILE = "my_questions.json"
 
 PATTERNS = [
     (1000, "units", "Maybe check prefixes like milli or kilo."),
@@ -14,6 +13,7 @@ PATTERNS = [
     (10, "power", "Maybe check your decimal point."),
     (2, "formula", "Maybe you missed a 2 or a 0.5 in the law."),
 ]
+
 ADVICE = {
     "units": "Write the unit next to every number before you calculate.",
     "formula": "Write the law first, then replace the symbols.",
@@ -22,7 +22,6 @@ ADVICE = {
     "power": "Check the decimal point and powers of 10.",
     "other": "Solve again slowly, one step per line.",
 }
-
 
 QUESTIONS = [
     {
@@ -78,7 +77,7 @@ QUESTIONS = [
 
 
 def is_close(a, b):
-    return math.isclose(a, b, rel_tol=0.005)  
+    return math.isclose(a, b, rel_tol=0.005)
 
 
 def get_number():
@@ -116,9 +115,8 @@ def save_mistake(kind):
 
 
 def ask(question):
-  
     print("\n" + question["text"])
-    for attempt in range(2): 
+    for attempt in range(2):
         answer = get_number()
         if answer is None:
             return False
